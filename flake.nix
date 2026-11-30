@@ -17,6 +17,10 @@
       flake = false;
     };
     claude-plugins-nix.url = "github:mreimbold/claude-plugins-nix";
+    computer-use-linux = {
+      url = "github:agent-sh/computer-use-linux/v0.7.66";
+      flake = false;
+    };
     davinci-resolve-mcp = {
       url = "github:samuelgursky/davinci-resolve-mcp";
       flake = false;

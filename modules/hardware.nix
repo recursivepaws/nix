@@ -188,21 +188,17 @@
         options = [ "bind" ];
       };
 
+      # Unlocked by the TPM (enrolled with systemd-cryptenroll --tpm2-pcrs=7);
+      # falls back to a passphrase prompt if the TPM refuses.
       boot.initrd.luks.devices = {
         "sda-crypt" = {
           device = "/dev/disk/by-uuid/d610c823-2623-4c18-b85f-d0c6027bdeff";
-          keyFile = "/ssd-keyfile";
-          preLVM = true;
+          crypttabExtraOpts = [ "tpm2-device=auto" ];
         };
         "sdb-crypt" = {
           device = "/dev/disk/by-uuid/e2f21827-04e9-4338-a640-308dee6f086b";
-          keyFile = "/ssd-keyfile";
-          preLVM = true;
+          crypttabExtraOpts = [ "tpm2-device=auto" ];
         };
-      };
-
-      boot.initrd.secrets = {
-        "/ssd-keyfile" = /ssd-keyfile;
       };
 
       services.lvm.enable = true;

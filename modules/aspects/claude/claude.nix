@@ -66,15 +66,17 @@
     { user, ... }:
     {
       # TODO: re-enable for vera once secrets/google-oauth-client-vera.age exists.
-      includes =
-        lib.optional (user != null && user.userName == "work") den.aspects.google-workspace
-        # Hevy workout-tracker, job-search and Tailscale MCPs: personal, so vera only.
-        # NOTE: hasAspect is cyclic inside `includes`, hence the name check.
-        ++ lib.optionals (user != null && user.userName == "vera") [
-          den.aspects.hevy
-          den.aspects.jobs
-          den.aspects.tailscale-mcp
-        ];
+      includes = [
+        den.aspects.computer-use
+      ]
+      ++ lib.optional (user != null && user.userName == "work") den.aspects.google-workspace
+      # Hevy workout-tracker, job-search and Tailscale MCPs: personal, so vera only.
+      # NOTE: hasAspect is cyclic inside `includes`, hence the name check.
+      ++ lib.optionals (user != null && user.userName == "vera") [
+        den.aspects.hevy
+        den.aspects.jobs
+        den.aspects.tailscale-mcp
+      ];
 
       nixos =
         { pkgs, ... }:

@@ -87,6 +87,23 @@
         "type": "github"
       }
     },
+    "computer-use-linux": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795782184,
+        "narHash": "sha256-mwcG1HUc7oSARZMMfdsIJr8dlhs265u/ll+L7z4WzKo=",
+        "owner": "agent-sh",
+        "repo": "computer-use-linux",
+        "rev": "21326ab2836bffd23f984c4d56ae073874b8f4a2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "agent-sh",
+        "ref": "v0.7.66",
+        "repo": "computer-use-linux",
+        "type": "github"
+      }
+    },
     "davinci-resolve-mcp": {
       "flake": false,
       "locked": {
@@ -674,6 +691,7 @@
         "apollo-skills": "apollo-skills",
         "caveman": "caveman",
         "claude-plugins-nix": "claude-plugins-nix",
+        "computer-use-linux": "computer-use-linux",
         "davinci-resolve-mcp": "davinci-resolve-mcp",
         "den": "den",
         "direnv-instant": "direnv-instant",
