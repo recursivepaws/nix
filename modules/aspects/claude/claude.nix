@@ -230,6 +230,23 @@
             export PATH="${pkgs.nodejs}/bin:$PATH"
             exec ${pkgs.nodejs}/bin/npx "$@"
           '';
+          # Run uvx from $HOME so project configs can't interfere.
+          uvxFromHome = pkgs.writeShellScript "uvx-from-home" ''
+            cd "$HOME"
+            exec ${pkgs.uv}/bin/uvx "$@"
+          '';
+          # Deps land in ~/.cache/uv on first launch; wheels rely on nix-ld.
+          uvEnv = {
+            UV_PYTHON = "${pkgs.python313}/bin/python3";
+            UV_PYTHON_DOWNLOADS = "never";
+            UV_HTTP_TIMEOUT = "300";
+            # nixpkgs python ignores nix-ld, so manylinux wheels need their libs here
+            # (greenlet: libstdc++, numpy: libz).
+            LD_LIBRARY_PATH = lib.makeLibraryPath [
+              pkgs.stdenv.cc.cc.lib
+              pkgs.zlib
+            ];
+          };
           pdfPackages = with pkgs; [
             poppler-utils # pdfinfo, pdftotext, pdftoppm, pdfimages
             qpdf # merge/split/decrypt
@@ -248,8 +265,8 @@
             mcp-servers-nix.homeManagerModules.default
           ];
 
-          # Shared with the MCP aspects included above (hevy, tailscale-mcp) as a module arg.
-          _module.args = { inherit npxFromHome; };
+          # Shared with the MCP aspects (hevy, tailscale-mcp, jobs) as module args.
+          _module.args = { inherit npxFromHome uvxFromHome uvEnv; };
 
           programs = {
             # TODO: make conditional on the presence of the playwright mcp

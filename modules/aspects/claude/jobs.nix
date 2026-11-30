@@ -1,29 +1,15 @@
 { den, ... }:
 {
-  # Pulled in by claude.nix for the vera user; mcp-servers options come from there.
+  # Pulled in by claude.nix for the vera user; mcp-servers options, uvxFromHome and uvEnv come from there.
+  # HACK: these need mcp versions nixpkgs lacks, so uvx rather than a store build.
   den.aspects.jobs = {
     homeManager =
-      { pkgs, lib, ... }:
-      let
-        # Run uvx from $HOME so project configs can't interfere.
-        uvxFromHome = pkgs.writeShellScript "uvx-from-home" ''
-          cd "$HOME"
-          exec ${pkgs.uv}/bin/uvx "$@"
-        '';
-        # HACK: these need mcp versions nixpkgs lacks, so uvx rather than a store build.
-        # Deps land in ~/.cache/uv on first launch; wheels rely on nix-ld.
-        uvEnv = {
-          UV_PYTHON = "${pkgs.python313}/bin/python3";
-          UV_PYTHON_DOWNLOADS = "never";
-          UV_HTTP_TIMEOUT = "300";
-          # nixpkgs python ignores nix-ld, so manylinux wheels need their libs here
-          # (greenlet: libstdc++, numpy: libz).
-          LD_LIBRARY_PATH = lib.makeLibraryPath [
-            pkgs.stdenv.cc.cc.lib
-            pkgs.zlib
-          ];
-        };
-      in
+      {
+        pkgs,
+        uvxFromHome,
+        uvEnv,
+        ...
+      }:
       {
         mcp-servers.settings.servers = {
           # Disabled for now. Login session lives in ~/.linkedin-mcp; first tool call opens a login window.
