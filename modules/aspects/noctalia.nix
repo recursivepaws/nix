@@ -90,9 +90,9 @@
           "thepunkoff/pomodoro"
           "nightwatch75/todo"
           "dotnetrob/cat"
+          "rylos/tailnet"
         ]
         ++ lib.optionals hasHightouch [
-          "rylos/tailnet"
           "8bury/mini-docker"
           "shangshui0302/github-kanban"
         ];
@@ -102,9 +102,9 @@
           "thepunkoff/pomodoro:widget"
           "clipboard"
           "nightwatch75/todo:todo"
+          "rylos/tailnet:bar"
         ]
         ++ lib.optionals hasHightouch [
-          "rylos/tailnet:bar"
           "8bury/mini-docker:mini-docker"
           "shangshui0302/github-kanban:github"
         ];
