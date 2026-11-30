@@ -26,8 +26,6 @@
           device = "nodev";
         };
         programs.chromium.enable = true;
-        # Reach barkstation by name from anywhere; join the personal tailnet once with `sudo tailscale up`.
-        services.tailscale.enable = true;
 
         # Touchpad wakes the laptop from suspend (known Framework defect), so drop it as a wake source.
         services.udev.extraRules = ''

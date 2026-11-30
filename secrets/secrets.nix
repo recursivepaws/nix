@@ -23,4 +23,5 @@ in
   "google-oauth-client-work.age".publicKeys = keys;
   "google-oauth-client-vera.age".publicKeys = keys;
   "falcon-cid.age".publicKeys = keys;
+  "harmonia-key.age".publicKeys = keys;
 }

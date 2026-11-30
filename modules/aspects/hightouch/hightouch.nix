@@ -65,14 +65,11 @@
           })
         ];
 
-        services.tailscale = {
-          enable = true;
-        };
+        # TODO: work tailnet is off while all hosts use the personal one (default/tailnet-cache.nix).
+        # To undo, restore `trustedInterfaces = [ "tailscale0" ];` below and log back in to the work tailnet.
         networking.nftables.enable = true;
         networking.firewall = {
           enable = true;
-          trustedInterfaces = [ "tailscale0" ];
-          allowedUDPPorts = [ config.services.tailscale.port ];
           checkReversePath = "loose";
           # Container->host TCP is dropped by the INPUT chain, so Caddy 503s on app./api.local.hightouch.dev and tilt.local never connects.
           # Matched on source IP because Compose bridges are named br-<network-id>; add 8000 (destinations) / 3001 (agent-runtime) if those ever run on the host.
