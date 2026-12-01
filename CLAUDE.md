@@ -10,6 +10,9 @@ Personal NixOS config for three machines (`amanita`, `hericium`, `ampulex`) usin
 nix run .#amanita -- switch
 
 # Validate syntax without building
+# NOTE: full check fails off-hericium — its boot.initrd.secrets references
+# /ssd-keyfile, which only exists on that machine. Eval per-host instead:
+#   nix eval .#nixosConfigurations.amanita.config.system.build.toplevel.drvPath
 nix flake check --no-build
 
 # Regenerate flake.nix (auto-generated — never edit it directly)
