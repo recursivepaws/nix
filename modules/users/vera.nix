@@ -12,6 +12,7 @@
             with den.aspects;
             [
               bitwig-studio
+              ableton-live
               dj
               rekordbox
               windows-vst

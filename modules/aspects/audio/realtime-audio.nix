@@ -2,6 +2,7 @@
 {
   # Realtime limits ride along with the audio-production aspects, not defaults.
   den.aspects.bitwig-studio.includes = [ den.aspects.realtime-audio ];
+  den.aspects.ableton-live.includes = [ den.aspects.realtime-audio ];
   den.aspects.windows-vst.includes = [ den.aspects.realtime-audio ];
   den.aspects.dj.includes = [ den.aspects.realtime-audio ];
 
