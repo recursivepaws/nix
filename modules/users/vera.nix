@@ -78,6 +78,7 @@
         "render"
         "networkmanager"
         "secrets"
+        "docker"
       ];
     };
   };
