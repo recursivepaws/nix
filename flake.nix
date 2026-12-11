@@ -8,6 +8,10 @@
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    anki-mcp-server = {
+      url = "github:ankimcp/anki-mcp-server-addon/v0.42.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     apollo-skills = {
       url = "github:apollographql/skills";
       flake = false;

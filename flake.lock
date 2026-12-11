@@ -20,6 +20,27 @@
         "type": "github"
       }
     },
+    "anki-mcp-server": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795969250,
+        "narHash": "sha256-VTUq/ttcv3ngna+3aKmoxVHZgSIAuXKMjpOKcY9vDMA=",
+        "owner": "ankimcp",
+        "repo": "anki-mcp-server-addon",
+        "rev": "a25d6bf0a6b7c1e8fd31b3ebd7214730d8af6d85",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ankimcp",
+        "ref": "v0.42.0",
+        "repo": "anki-mcp-server-addon",
+        "type": "github"
+      }
+    },
     "apollo-skills": {
       "flake": false,
       "locked": {
@@ -688,6 +709,7 @@
     "root": {
       "inputs": {
         "agenix": "agenix",
+        "anki-mcp-server": "anki-mcp-server",
         "apollo-skills": "apollo-skills",
         "caveman": "caveman",
         "claude-plugins-nix": "claude-plugins-nix",

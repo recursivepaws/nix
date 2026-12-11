@@ -1,5 +1,15 @@
-{ den, lib, ... }:
 {
+  den,
+  lib,
+  inputs,
+  ...
+}:
+{
+  flake-file.inputs.anki-mcp-server = {
+    url = "github:ankimcp/anki-mcp-server-addon/v0.42.0";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
   den.aspects.vera = {
     includes = [
       den.provides.define-user
@@ -37,13 +47,25 @@
             avidemux
             seahorse
             immich-go
-            anki
             r2modman
             blender
             intiface-central
             deluge
           ]
         );
+
+        programs.anki = {
+          enable = host.desktop;
+          addons =
+            with pkgs.ankiAddons;
+            [
+              anki-connect
+              fsrs4anki-helper
+              review-heatmap
+              advanced-browser
+            ]
+            ++ [ inputs.anki-mcp-server.packages.${pkgs.stdenv.hostPlatform.system}.addon ];
+        };
       };
 
     user = {

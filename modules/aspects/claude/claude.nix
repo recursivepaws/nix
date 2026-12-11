@@ -396,6 +396,8 @@
             monarch.url = "https://api.monarch.com/mcp";
             paypal.url = "https://mcp.paypal.com/mcp";
             fastmail.url = "https://api.fastmail.com/mcp";
+            # Served by the AnkiMCP add-on (programs.anki in users/vera.nix); only up while Anki runs.
+            anki.url = "http://127.0.0.1:3141/";
           };
 
           home.packages = [
