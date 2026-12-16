@@ -39,6 +39,7 @@
               noto-fonts-color-emoji
               liberation_ttf
               atkinson-hyperlegible
+              nunito
             ];
           in
           standardFonts ++ nerdFonts;
