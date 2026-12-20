@@ -51,6 +51,7 @@
             blender
             intiface-central
             deluge
+            proton-vpn
           ]
         );
 
