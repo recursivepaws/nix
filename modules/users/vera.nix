@@ -29,6 +29,7 @@
               davinci
               varnam
               gaming
+              games
               crypto
               messaging
             ]

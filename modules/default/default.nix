@@ -168,6 +168,9 @@ in
         enableNotifications = host.desktop;
       };
 
+      # WARN: USB autosuspend can lag external input devices.
+      powerManagement.powertop.enable = host.laptop;
+
       # Compressed swap in RAM
       zramSwap = {
         enable = true;
@@ -175,7 +178,8 @@ in
       };
 
       programs = {
-        coolercontrol.enable = host.desktop;
+        # Laptop fans run on the EC; coolercontrold would only poll sensors.
+        coolercontrol.enable = host.desktop && !host.laptop;
         fzf.fuzzyCompletion = true;
         _1password.enable = true;
         _1password-gui = {

@@ -109,6 +109,10 @@
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    steam-config-nix = {
+      url = "github:different-name/steam-config-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     unsplash-mcp = {
       url = "github:cevatkerim/unsplash-mcp";
       flake = false;

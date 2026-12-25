@@ -1,11 +1,16 @@
 {
   # Desktop aspects (niri, fonts, gtk, GUI apps) gate on host.desktop; servers set it false.
+  # laptop marks battery-powered form factor, orthogonal to desktop (a laptop still has a GUI).
   den.schema.host =
     { lib, ... }:
     {
       options.desktop = lib.mkOption {
         type = lib.types.bool;
         default = true;
+      };
+      options.laptop = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
       };
     };
 
@@ -26,6 +31,7 @@
     };
     ampulex = {
       desktop = true;
+      laptop = true;
       users = {
         vera = { };
         work = { };
