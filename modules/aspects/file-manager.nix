@@ -8,9 +8,18 @@
         user,
         ...
       }:
-      lib.optionalAttrs (user.hasAspect den.aspects.niri) {
-        programs.niri.settings.binds."Mod+E".action = config.lib.niri.actions.spawn "nautilus";
-      };
+      lib.mkMerge [
+        (lib.optionalAttrs (user.hasAspect den.aspects.niri) {
+          programs.niri.settings.binds."Mod+E".action = config.lib.niri.actions.spawn "nautilus";
+        })
+        {
+          # Default is local-only + 50MB cap, so network/external drives and big videos get no thumbnail.
+          dconf.settings."org/gnome/nautilus/preferences" = {
+            show-image-thumbnails = "always";
+            thumbnail-limit = lib.hm.gvariant.mkUint64 4096;
+          };
+        }
+      ];
 
     nixos =
       { pkgs, lib, ... }:
@@ -25,6 +34,7 @@
         environment.systemPackages = with pkgs; [
           nautilus
           file-roller
+          ffmpegthumbnailer # video thumbnails in nautilus
         ];
         xdg.mime.defaultApplications = lib.mergeAttrsList [
           {

@@ -1,6 +1,12 @@
 { den, ... }:
 {
   den.aspects.messaging = {
+    # polkit only reads actions from system profile; Signal backups need them
+    nixos =
+      { pkgs, ... }:
+      {
+        environment.systemPackages = [ pkgs.signal-desktop ];
+      };
     homeManager =
       {
         pkgs,
