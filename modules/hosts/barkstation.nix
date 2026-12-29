@@ -126,9 +126,9 @@ in
       };
 
       # Announce barkstation.local; NixOS avahi only resolves by default.
-      services.avahi.publish = {
-        enable = true;
-        addresses = true;
+      services.avahi.settings.publish = {
+        disable-publishing = false;
+        publish-addresses = true;
       };
 
       # Remote ssh from anywhere without port forwarding; join once with `sudo tailscale up`.

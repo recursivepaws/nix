@@ -13,6 +13,9 @@ in
   # host<->user provides
   den.schema.user.includes = [ den._.mutual-provider ];
 
+  # hosts accept their users' own nixos content (den #694)
+  den.schema.host.includes = [ den.batteries.user-aspects ];
+
   # Default aspects
   den.default.includes = [
     (
