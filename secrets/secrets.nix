@@ -24,4 +24,10 @@ in
   "google-oauth-client-vera.age".publicKeys = keys;
   "falcon-cid.age".publicKeys = keys;
   "harmonia-key.age".publicKeys = keys;
+  "jellyfin-api-key.age".publicKeys = keys;
+  "jellyfin-vera-password.age".publicKeys = keys;
+  "sonarr-api-key.age".publicKeys = keys;
+  "radarr-api-key.age".publicKeys = keys;
+  "prowlarr-api-key.age".publicKeys = keys;
+  "seerr-api-key.age".publicKeys = keys;
 }

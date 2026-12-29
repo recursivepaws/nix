@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ den, inputs, ... }:
 let
   # 1Password ssh key (same as den.default.user) plus the key used to install from ampulex.
   adminKeys = [
@@ -25,6 +25,7 @@ in
     url = "github:nix-community/disko";
     inputs.nixpkgs.follows = "nixpkgs";
   };
+  den.aspects.barkstation.includes = [ den.aspects.media-server ];
 
   den.aspects.barkstation.nixos =
     {
@@ -92,6 +93,8 @@ in
 
       fileSystems."/mnt/data" = nfs "data";
       fileSystems."/mnt/immich" = nfs "immich";
+      # The *arr DBs store paths as /data/... (the old containers' mount), so the native services see the share there too.
+      fileSystems."/data" = nfs "data";
 
       # Same uid as on Debian (and Synology's first user) so restored files and NFS perms line up.
       users.users.vera = {
@@ -137,13 +140,26 @@ in
         openFirewall = true;
       };
 
-      # Docker-published ports bypass this firewall; only jellyfin uses host networking.
-      networking.firewall = {
-        allowedTCPPorts = [ 8096 ];
-        allowedUDPPorts = [
-          1900
-          7359
-        ];
+      # Public share links for Immich (still in Portainer, published on 2283).
+      services.immich-public-proxy = {
+        enable = true;
+        immichUrl = "http://localhost:2283";
+        publicBaseUrl = "https://barkstation.levkoy-chimera.ts.net";
+        # Behind the Funnel proxy; trust it so per-visitor rate limits see real IPs.
+        settings.ipp.trustProxy = 1;
+      };
+
+      # Funnel has no NixOS option; the setting persists in tailscaled state, this just re-asserts it.
+      # Needs HTTPS certs + the `funnel` nodeAttr for this node in the tailnet policy.
+      systemd.services.tailscale-funnel-ipp = {
+        after = [ "tailscaled.service" ];
+        wants = [ "tailscaled.service" ];
+        wantedBy = [ "multi-user.target" ];
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+          ExecStart = "${lib.getExe pkgs.tailscale} funnel --bg 3000";
+        };
       };
     };
 }

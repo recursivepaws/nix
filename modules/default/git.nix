@@ -19,8 +19,9 @@
                 IdentitiesOnly = "yes";
               };
               # Tailscale MagicDNS name, so it resolves away from home and doesn't depend on LAN mDNS.
+              # Same 1Password key as GitHub; it's in barkstation's authorized keys (adminKeys).
               barkstation = {
-                IdentityFile = "~/.ssh/id_barkstation";
+                IdentityFile = "~/.ssh/id_github.pub";
                 IdentitiesOnly = "yes";
               };
             };
