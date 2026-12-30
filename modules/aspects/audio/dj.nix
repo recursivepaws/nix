@@ -42,11 +42,11 @@
         # Packaged from the upstream .deb rather than source (chrisle/rbxport): Rust plus a pnpm/web build with a vendored rubberband.
         rbxport = pkgs.stdenv.mkDerivation (finalAttrs: {
           pname = "rbxport";
-          version = "1.14.0";
+          version = "1.15.0";
 
           src = pkgs.fetchurl {
             url = "https://download.rbxport.com/rbxport-${finalAttrs.version}-linux-x86_64.deb";
-            hash = "sha256-zRqgDTkOg9+HKgARvjJTK3f1Qo8+Aj5Xb25wRN50uuY=";
+            hash = "sha256-sDL5/kyqC3hsXAQ0Ba8G68D3ZO6B7PucSKOw2hwFnns=";
           };
 
           nativeBuildInputs = with pkgs; [
